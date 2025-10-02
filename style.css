@@ -1,0 +1,85 @@
+:root {
+  --bg: #090f16;
+  --panel: #1a2a3f;
+  --line: #4b7097;
+  --text: #ecf4ff;
+  --muted: #b1c4db;
+  --accent: #95d0ff;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 82% 8%, #386a93, #1d3550 45%, #090f16 100%);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 410px) 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+.panel,
+.viz {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(26, 42, 63, 0.98), rgba(9, 15, 24, 0.96));
+}
+.panel { padding: 1rem; }
+.viz { padding: 0.8rem; display: grid; gap: 0.75rem; }
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+h1 { margin: 0.42rem 0; font-size: clamp(1.5rem, 2vw, 2rem); }
+.desc { margin: 0 0 0.85rem; line-height: 1.45; color: var(--muted); }
+.card {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: rgba(9, 15, 25, 0.78);
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.card h2 { margin: 0 0 0.5rem; font-size: 0.92rem; color: #daedff; }
+label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.42rem;
+  margin: 0.34rem 0;
+  align-items: center;
+  color: #d2e5fa;
+  font-size: 0.87rem;
+}
+input[type="range"] { grid-column: 1 / span 2; accent-color: var(--accent); }
+button {
+  width: 100%;
+  border: 1px solid #67a1c6;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #4283a8, #346987);
+  color: #f4fbff;
+  padding: 0.52rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 0.38rem;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+.metrics p { margin: 0.32rem 0; color: #d9ebff; }
+canvas {
+  width: 100%;
+  height: auto;
+  border: 1px solid #6298bd;
+  border-radius: 10px;
+  background: #060f18;
+}
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 1fr; }
+}
